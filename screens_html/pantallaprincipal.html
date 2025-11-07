@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Screen</title>
+    <!-- Incluye Tailwind CSS CDN para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuración de fuente Inter y color de fondo para simular el ambiente claro */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1f2937; /* Fondo oscuro exterior */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Contenedor principal para simular la pantalla del teléfono */
+        .phone-screen {
+            width: 100%;
+            max-width: 411px; /* Ancho típico de un teléfono */
+            /* Ajustamos la altura para que sea responsiva en lugar de fija */
+            min-height: 731px;
+            background-color: #fcf8fa; /* Fondo interior claro, similar al del diseño (color rosado muy pálido) */
+            display: flex;
+            flex-direction: column;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Estilo para el ícono de refrescar */
+        .refresh-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .refresh-icon:hover {
+            transform: rotate(180deg);
+        }
+        
+        /* Ajuste de color de fondo del Layout Principal (más rosado claro) */
+        .main-layout-bg {
+             background-color: #fcf8fa; /* Color similar al de la imagen */
+        }
+        
+        /* Ajuste de estilo para la tarjeta de la cita */
+        .quote-card {
+            /* Sombra y borde más sutil para la nueva imagen */
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(147, 51, 234, 0.2); /* Borde morado más tenue */
+        }
+    </style>
+</head>
+<body>
+    <!-- Se agrega una clase para el color de fondo principal -->
+    <div class="phone-screen main-layout-bg"> 
+        <!-- La etiqueta "Layout Principal" ha sido eliminada de aquí -->
+        
+        <!-- Título de la Aplicación -->
+        <header class="w-full text-center py-4 text-2xl font-bold border-b border-gray-200 bg-white">
+            Quote
+        </header>
+
+        <!-- Contenido Principal: La Cita -->
+        <!-- Se ajusta el padding para centrar mejor el contenido según la nueva imagen -->
+        <main class="flex-grow flex items-center justify-center p-8 relative">
+            
+            <!-- Tarjeta de la Cita (Simulando el componente Compose) -->
+            <div class="w-11/12 max-w-sm p-6 rounded-xl bg-white quote-card">
+                <!-- Contenido de la Cita -->
+                <div class="flex justify-between items-start">
+                    <p class="text-lg italic text-gray-800 leading-relaxed pr-4">
+                        "If you haven't surprised yourself yet, you haven't done enough sketching."
+                    </p>
+                    
+                    <!-- Botón/Icono de Refrescar (SVG simple) -->
+                    <button class="text-gray-500 hover:text-purple-600 refresh-icon transition duration-300 flex-shrink-0" onclick="alert('Cita Refrescada!')">
+                        <!-- Ícono de Refrescar -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2.128M15 11h2"></path></svg>
+                    </button>
+                </div>
+                
+                <!-- Autor de la Cita -->
+                <p class="mt-4 text-sm font-semibold text-gray-500 text-left">
+                    Josh Collinsworth
+                </p>
+            </div>
+            
+        </main>
+    </div>
+</body>
+</html>
